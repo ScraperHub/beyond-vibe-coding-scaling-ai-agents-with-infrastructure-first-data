@@ -1,0 +1,18 @@
+You will be given a URL. Use crawl_markdown to fetch it (prefer store=true when building a dataset).
+
+Extract a JSON object matching this schema:
+
+{
+  "title": string,
+  "price_or_plan_label": string | null,
+  "currency": string | null,
+  "summary": string
+}
+
+Return ONLY the JSON object, no commentary.
+
+If crawl_markdown fails or the page has no pricing signal, set unknown fields to null rather than guessing.
+
+Maximum URLs per turn: 10.
+
+URL: {url}

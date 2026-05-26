@@ -1,0 +1,4 @@
+# Public demo URLs for ingest and change-detection runs.
+# One URL per line. Lines starting with # are ignored.
+https://example.com/
+https://www.iana.org/domains/example
