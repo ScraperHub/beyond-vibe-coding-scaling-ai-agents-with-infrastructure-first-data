@@ -12,7 +12,7 @@ DEFAULT_MAX_BODY_CHARS = 12_000
 class CrawlResult:
     url: str
     http_status: int
-    pc_status: str | None
+    cb_status: str | None
     body: str
     content_type: str
     rid: str | None = None
@@ -35,10 +35,10 @@ def evaluate(
     if result.http_status != 200:
         return CircuitDecision(False, f"HTTP status {result.http_status}")
 
-    if result.pc_status and result.pc_status != "200":
+    if result.cb_status and result.cb_status != "200":
         return CircuitDecision(
             False,
-            f"Crawlbase pc_status={result.pc_status} (blocked or upstream error)",
+            f"Crawlbase cb_status={result.cb_status} (blocked or upstream error)",
         )
 
     if stored_only:

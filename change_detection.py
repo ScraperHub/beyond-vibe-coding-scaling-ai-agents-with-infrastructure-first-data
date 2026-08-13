@@ -45,7 +45,7 @@ def fetch_markdown(url: str, token: str, timeout: int) -> str:
         CrawlResult(
             url=url,
             http_status=response.status_code,
-            pc_status=response.headers.get("pc_status"),
+            cb_status=response.headers.get("cb_status"),
             body=response.text,
             content_type=response.headers.get("Content-Type", ""),
         )

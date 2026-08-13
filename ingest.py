@@ -62,7 +62,7 @@ def crawl_and_store(
     result = CrawlResult(
         url=url,
         http_status=response.status_code,
-        pc_status=response.headers.get("pc_status"),
+        cb_status=response.headers.get("cb_status"),
         body=response.text,
         content_type=response.headers.get("Content-Type", ""),
         rid=response.headers.get("rid"),
@@ -84,7 +84,7 @@ def build_manifest_entry(
         "reason": decision.reason,
         "resolved_url": response.headers.get("url"),
         "original_status": response.headers.get("original_status"),
-        "pc_status": response.headers.get("pc_status"),
+        "cb_status": response.headers.get("cb_status"),
         "stored_at": datetime.now(timezone.utc).isoformat(),
         "body_chars": len(body),
         "approx_tokens": max(1, len(body) // 4),
